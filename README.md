@@ -1,6 +1,6 @@
 # royal-bikers
 
-Royal Bikers invitation page. Current campaign: "Ride into 2027", £200 off any 2027 tour booked by 31 December 2026.
+Royal Bikers invitation page. Current campaign: "Ride into 2027", £200 off any 2027 or 2028 tour booked by 31 December 2026.
 The Motorcycle Live 2026 version is in git history (`e2e1ab3`).
 
 Static site: `index.html` + `img/`.

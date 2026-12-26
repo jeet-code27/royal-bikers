@@ -32,7 +32,7 @@ export default async function handler(req, res) {
   if (url.searchParams.get("format") === "csv") {
     const head = ["Received", "Name", "Email", "Mobile", isClaims ? "Offer" : "Day", isClaims ? "Tour" : "Interests", "Invited as", "Source", "Times submitted"];
     const rows = list.map((r) => [
-      new Date(r.createdAt).toISOString(), r.name, r.email, r.phone, isClaims ? "£200 off 2027" : r.day, (r.interests || []).join("; "),
+      new Date(r.createdAt).toISOString(), r.name, r.email, r.phone, isClaims ? "£200 off 2027/2028" : r.day, (r.interests || []).join("; "),
       r.invitedAs, r.source, r.submissions,
     ]);
     const csv = "﻿" + [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
