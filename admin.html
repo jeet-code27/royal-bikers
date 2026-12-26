@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>RSVP Panel · Royal Bikers</title>
+<title>Invitation panel | Royal Bikers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@1,900&family=Sofia+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#0A0A0A;--ink2:#141312;--ink3:#1d1b19;--line:#2c2926;--orange:#E8590C;--orange2:#ff7a33;--cream:#F5F1EC;--muted:#b9b1a7;--dim:#7d766e;--ok:#5ec27a;
-    --serif:Georgia,"Times New Roman",serif;--sans:Arial,"Helvetica Neue",Helvetica,sans-serif}
+  :root{--ink:#0b0a08;--ink2:#191612;--ink3:#221d17;--line:#3a3127;--orange:#fbc51c;--orange2:#ffd94a;--cream:#fff;--muted:#d6cbbb;--dim:#a3978a;--ok:#5ec27a;
+    --serif:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;--sans:"Sofia Sans","Segoe UI",Arial,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--ink);color:var(--cream);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
   a{color:inherit}
@@ -23,14 +26,14 @@
   input:focus,select:focus{border-color:var(--orange)}
 
   /* login */
-  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#2a1508,#0A0A0A 60%)}
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#3b2a1f,#0b0a08 65%)}
   #login form{width:min(380px,100%);background:var(--ink2);border:1px solid var(--line);border-top:3px solid var(--orange);padding:32px}
   #login img{height:40px;display:block;margin-bottom:22px}
   #login h1{font-size:28px;margin:8px 0 22px}
   #login label{display:block;font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
   #login .f{margin-bottom:16px}
   #login .btn{width:100%;justify-content:center;padding:14px}
-  .err{color:#ffb08f;font-size:14px;font-weight:700;margin-top:14px;padding:11px 13px;background:rgba(232,89,12,.14);border:1px solid #a8410b;border-left:4px solid var(--orange)}
+  .err{color:#ffb08f;font-size:14px;font-weight:700;margin-top:14px;padding:11px 13px;background:rgba(255,120,60,.14);border:1px solid #a8512b;border-left:4px solid var(--orange)}
   .err[hidden]{display:none}
   .pw{position:relative}
   .pw input{padding-right:48px}
@@ -132,6 +135,39 @@
     .toast{width:calc(100% - 32px);text-align:center}
   }
   @media (max-width:520px){.bars{gap:4px;height:140px}.topic{grid-template-columns:100px 1fr 28px}header .brand span{display:none}.tools select{flex:1 1 100%}}
+  .views{display:flex;gap:8px;padding-top:24px}
+  .views button[aria-pressed=true]{background:var(--orange);color:#fff}
+  .claims .ev{display:none!important}
+  .claims .grid2{grid-template-columns:1fr}
+
+  /* Ride into 2027 look: gold on black, slanted condensed headings, dark text on gold */
+  body{font-size:16px}
+  h1,.panel h2,.stat b,td .nm,.empty b{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:0;line-height:.95}
+  #login h1{font-size:44px}
+  .title h1{font-size:clamp(46px,6vw,76px)}
+  .panel h2{font-size:29px}
+  .panel h2 span{font-style:normal;text-transform:none}
+  .stat b{font-size:52px}
+  #sTopic{font-size:38px!important}
+  td .nm{font-size:25px!important}
+  .empty b{font-size:32px}
+  .btn,#login label,.eyebrow,.stat small,th,header .brand span,.wa,td[data-l]:before{letter-spacing:0!important;text-transform:none!important}
+  .btn{font-size:15px;font-weight:800;border-radius:0}
+  .eyebrow,#login label,.stat small{font-size:15px}
+  th,header .brand span{font-size:14px}
+  .wa{font-size:13px;border-radius:0;background:#157a40}
+  .wa:hover{background:#1f9d55}
+  .btn.solid,.stat.hl,.day,.views button[aria-pressed=true]{background:linear-gradient(160deg,#ffd94a,#fbc51c 45%,#e9aa0c);border-color:var(--orange);color:var(--ink)}
+  .stat.hl small{color:var(--ink)}
+  .chip{border-radius:0;border-color:var(--orange);color:var(--orange);font-size:14px;font-weight:700}
+  .claims .stats{grid-template-columns:repeat(3,1fr)}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  @media (max-width:700px){
+    .claims .stats{grid-template-columns:1fr 1fr}.claims .stats .stat:last-child{grid-column:1/-1}
+    header .actions .btn{font-size:14px!important;letter-spacing:0!important}
+    .stat b{font-size:44px}
+    td[data-l]:before{font-size:13px!important}
+  }
 </style>
 </head>
 <body>
@@ -140,8 +176,8 @@
 <section id="login">
   <form id="loginForm">
     <img src="img/logo2.png" alt="Royal Bikers">
-    <p class="eyebrow">Motorcycle Live 2026</p>
-    <h1>RSVP panel</h1>
+    <p class="eyebrow">Royal Bikers</p>
+    <h1>Invitation panel</h1>
     <div class="f"><label for="u">Username</label><input id="u" autocomplete="username" required></div>
     <div class="f"><label for="p">Password</label>
       <div class="pw"><input id="p" type="password" autocomplete="current-password" required>
@@ -160,10 +196,10 @@
 <div id="app">
   <header>
     <div class="wrap">
-      <div class="brand"><img src="img/logo2.png" alt="Royal Bikers"><span>RSVP panel<br>Hall 3 · Stand 3B20</span></div>
+      <div class="brand"><img src="img/logo2.png" alt="Royal Bikers"><span>Invitation<br>panel</span></div>
       <div class="actions">
         <button class="btn" id="refresh" type="button">Refresh</button>
-        <a class="btn solid" href="/api/admin/rsvps?format=csv"><span class="long">Download&nbsp;</span>CSV</a>
+        <a class="btn solid" id="csv" href="/api/admin/rsvps?list=claims&format=csv"><span class="long">Download&nbsp;</span>CSV</a>
         <a class="btn" href="/" target="_blank" rel="noopener"><span class="long">View&nbsp;</span>Invite</a>
         <button class="btn" id="logout" type="button">Log out</button>
       </div>
@@ -171,40 +207,44 @@
   </header>
 
   <main class="wrap">
+    <div class="views">
+      <button class="btn" type="button" data-v="claims">£200 off claims</button>
+      <button class="btn" type="button" data-v="rsvps">Motorcycle Live</button>
+    </div>
     <div class="title">
       <p class="eyebrow">Responses</p>
-      <h1>Who's coming to the stand</h1>
+      <h1 id="heading">Who's coming to the stand</h1>
       <p id="updated">Loading…</p>
     </div>
 
     <div class="stats">
-      <div class="stat hl"><small>Total RSVPs</small><b id="sTotal">0</b></div>
+      <div class="stat hl"><small>Total</small><b id="sTotal">0</b></div>
       <div class="stat"><small>New in last 24h</small><b id="sNew">0</b></div>
-      <div class="stat"><small>Busiest day</small><b id="sDay">–</b></div>
-      <div class="stat"><small>Top interest</small><b id="sTopic" style="font-size:24px">–</b></div>
+      <div class="stat ev"><small>Busiest day</small><b id="sDay">–</b></div>
+      <div class="stat"><small>Top tour</small><b id="sTopic" style="font-size:24px">–</b></div>
     </div>
 
     <div class="grid2">
-      <div class="panel">
+      <div class="panel ev">
         <h2>Visitors by day <span style="font:12px var(--sans);color:var(--dim)">· tap a day to filter</span></h2>
         <div class="bars" id="bars"></div>
       </div>
       <div class="panel">
-        <h2>Want to talk about</h2>
+        <h2>Rides they want</h2>
         <div class="topics" id="topics"></div>
       </div>
     </div>
 
     <div class="tools">
       <input id="q" type="search" placeholder="Search name, email or mobile">
-      <select id="fDay"><option value="">All days</option></select>
+      <select id="fDay" class="ev"><option value="">All days</option></select>
     </div>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>Name</th><th>Day</th><th>Interests</th><th>Invited as</th><th>Received</th><th></th></tr></thead>
+        <thead><tr><th>Name</th><th class="ev">Day</th><th>Tours</th><th class="ev">Invited as</th><th>Received</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
-      <div class="empty" id="empty" hidden><b>No RSVPs yet</b>They'll show up here the moment someone sends the form.</div>
+      <div class="empty" id="empty" hidden><b>Nothing here yet</b>They'll show up here the moment someone sends the form.</div>
     </div>
     <p class="count" id="count"></p>
   </main>
@@ -213,8 +253,8 @@
 
 <script>
 var DAYS = ["Sat 21","Sun 22","Mon 23","Tue 24","Wed 25","Thu 26","Fri 27","Sat 28","Sun 29"];
-var TOPICS = ["Ladakh","Spiti","Rajasthan","Kerala","North-East India","Nepal","Not sure yet"];
-var data = [], timer = null;
+var TOPICS = ["Ladakh","Spiti","Rajasthan","Kerala","North-East India","Nepal","Bhutan","Not sure yet"];
+var view = "claims", data = [], timer = null;
 var $ = function(id){ return document.getElementById(id); };
 var fmt = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -231,6 +271,16 @@ function waNumber(p){
 }
 
 DAYS.forEach(function(d){ var o=document.createElement("option"); o.value=d; o.textContent=d+" Nov"; $("fDay").appendChild(o); });
+
+function setView(v){
+  view=v; data=[]; $("app").classList.toggle("claims",v==="claims"); $("fDay").value="";
+  $("heading").textContent=v==="claims"?"Who wants £200 off":"Who came to the stand";
+  $("csv").href="/api/admin/rsvps?list="+v+"&format=csv";
+  document.querySelectorAll(".views button").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.v===v); });
+  summary(); render();
+}
+document.querySelectorAll(".views button").forEach(function(b){ b.onclick=function(){ setView(b.dataset.v); load(); }; });
+setView("claims");
 
 function showApp(){ $("login").style.display="none"; $("app").style.display="block"; load(); clearInterval(timer); timer=setInterval(load,60000); }
 function showLogin(){ $("app").style.display="none"; $("login").style.display="flex"; clearInterval(timer); }
@@ -275,10 +325,12 @@ $("refresh").onclick=function(){ load(true); };
 $("q").oninput=render; $("fDay").onchange=render;
 
 function load(manual){
-  fetch("/api/admin/rsvps",{credentials:"same-origin"}).then(function(r){
+  var v=view;
+  fetch("/api/admin/rsvps?list="+v,{credentials:"same-origin"}).then(function(r){
     if(r.status===401){ showLogin(); throw new Error("Session expired, please log in again."); }
     return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||"Could not load"); return j; });
   }).then(function(j){
+    if(v!==view) return; // switched lists while loading
     data=j.rsvps||[]; $("updated").textContent="Updated "+fmt.format(new Date())+" · refreshes every minute";
     summary(); render(); if(manual) toast("Up to date");
   }).catch(function(err){ $("updated").textContent=err.message; });
@@ -311,19 +363,19 @@ function render(){
       ? '<div class="ph"><a class="mail" href="tel:'+esc(r.phone.replace(/[^\d+]/g,""))+'">'+esc(r.phone)+'</a><a class="wa" href="https://wa.me/'+digits+'" target="_blank" rel="noopener" title="WhatsApp '+esc(r.name)+'">WhatsApp</a></div>'
       : '<div class="sub">No mobile number</div>';
     return '<tr><td><div class="nm">'+esc(r.name)+'</div><a class="mail" href="mailto:'+esc(r.email)+'">'+esc(r.email)+'</a>'+phoneHtml+'</td>'
-      +'<td data-l="Day"><span class="day">'+esc(dayKey(r))+' Nov</span></td>'
-      +'<td data-l="Interests">'+((r.interests||[]).map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join("")||'<span class="sub">–</span>')+'</td>'
-      +'<td data-l="Invited as">'+(r.invitedAs?esc(r.invitedAs):'<span class="sub">General link</span>')+'</td>'
+      +'<td data-l="Day" class="ev"><span class="day">'+esc(dayKey(r))+' Nov</span></td>'
+      +'<td data-l="Tours">'+((r.interests||[]).map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join("")||'<span class="sub">–</span>')+'</td>'
+      +'<td data-l="Invited as" class="ev">'+(r.invitedAs?esc(r.invitedAs):'<span class="sub">General link</span>')+'</td>'
       +'<td data-l="Received">'+fmt.format(new Date(r.createdAt))+(r.submissions>1?'<div class="sub">updated '+fmt.format(new Date(r.updatedAt))+'</div>':'')+'</td>'
       +'<td class="act"><button class="del" type="button" data-id="'+r._id+'" data-n="'+esc(r.name)+'" title="Delete">Delete</button></td></tr>';
   }).join("");
   $("empty").hidden=list.length>0;
-  if(!data.length) $("empty").innerHTML="<b>No RSVPs yet</b>They'll show up here the moment someone sends the form.";
+  if(!data.length) $("empty").innerHTML="<b>Nothing here yet</b>They'll show up here the moment someone sends the form.";
   else if(!list.length) $("empty").innerHTML="<b>No matches</b>Try a different search or day.";
   $("count").textContent=data.length?("Showing "+list.length+" of "+data.length):"";
   $("rows").querySelectorAll(".del").forEach(function(b){ b.onclick=function(){
-    if(!confirm("Delete the RSVP from "+b.dataset.n+"? This can't be undone.")) return;
-    fetch("/api/admin/rsvps?id="+b.dataset.id,{method:"DELETE",credentials:"same-origin"}).then(function(r){ if(!r.ok) throw 0; data=data.filter(function(x){return x._id!==b.dataset.id}); summary(); render(); toast("Deleted"); }).catch(function(){ toast("Couldn't delete"); });
+    if(!confirm("Delete the response from "+b.dataset.n+"? This can't be undone.")) return;
+    fetch("/api/admin/rsvps?list="+view+"&id="+b.dataset.id,{method:"DELETE",credentials:"same-origin"}).then(function(r){ if(!r.ok) throw 0; data=data.filter(function(x){return x._id!==b.dataset.id}); summary(); render(); toast("Deleted"); }).catch(function(){ toast("Couldn't delete"); });
   }; });
 }
 </script>

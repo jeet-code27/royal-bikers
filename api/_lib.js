@@ -6,7 +6,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 const DB_NAME = process.env.MONGODB_DB || "royalbikers";
 let clientPromise = globalThis._rbMongo;
 
-export async function rsvps() {
+async function collection(name) {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("MONGODB_URI is not set");
   if (!clientPromise) {
@@ -14,14 +14,18 @@ export async function rsvps() {
       .connect()
       .catch((e) => { globalThis._rbMongo = clientPromise = undefined; throw e; });
   }
-  const col = (await clientPromise).db(DB_NAME).collection("rsvps");
-  if (!globalThis._rbIndexed) {
-    globalThis._rbIndexed = true;
+  const col = (await clientPromise).db(DB_NAME).collection(name);
+  const indexed = (globalThis._rbIndexedCols ||= new Set());
+  if (!indexed.has(name)) {
+    indexed.add(name);
     col.createIndex({ email: 1 }, { unique: true }).catch(() => {});
     col.createIndex({ createdAt: -1 }).catch(() => {});
   }
   return col;
 }
+
+export const rsvps = () => collection("rsvps"); // Motorcycle Live 2026
+export const claims = () => collection("claims2027"); // £200 off 2027 tours
 
 /* ---------- HTTP helpers (plain Node, works on Vercel and locally) ---------- */
 export function send(res, status, data, headers = {}) {
